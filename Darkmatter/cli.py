@@ -1,4 +1,5 @@
 # Darkmatter prototype entry point (the fused kernel).
+# prototype entry point for Darkmatter
 import argparse
 import sys
 
