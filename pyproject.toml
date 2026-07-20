@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=83.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,15 +9,20 @@ description = "Hardware-aware machine-learning systems engineering: PyTorch, JAX
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-  "torch>=2.15",
-  "numpy>=2.5",
+  "torch>=2.13.0",
+  "numpy>=2.5.1",
 ]
 
 [project.optional-dependencies]
-bench = ["triton>=3.9"]
+bench = ["triton>=3.7.1"]
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]
+jax = ["jax[cuda13]>=0.11,<0.13"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["gpu: requires an actual CUDA device; run only in a GPU-enabled environment"]
