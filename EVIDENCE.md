@@ -37,7 +37,7 @@ Speedups vs the torch reference (same commands, same machine):
 | 4096 × 4096 | float16 | ≈ 10.8× | ≈ 10.6× | ≈ 22.8× |
 | 8192 × 4096 | float32 | ≈ 3.4× | ≈ 3.4× | ≈ 23.6× |
 
-Measured, not asserted: XLA's generated kernel beat the hand-written Triton kernel on both configurations. Likely causes are XLA's layout/vectorization choices for the normalize+rsqrt sequence and absence of extra memory traffic the Triton kernel does not eliminate; no claim is made that either would generalize to arbitrary norm shapes without re-measurement. This is also the honest outcome of "which backend wins on this GPU for this shape?" — the evidence is the benchmark, not the narrative.
+Measured, not asserted: XLA's generated kernel beat the hand-written Triton kernel on both configurations. Likely causes are XLA's layout/vectorization choices for the normalize+rsqrt sequence and absence of extra memory traffic the Triton kernel does not eliminate; no claim is made that either would generalize to arbitrary norm shapes without re-measurement. The benchmark settles which backend wins on this GPU for this shape; the evidence is the measurement, not the narrative.
 
 Correctness after the change: `pytest -q` → **18 passed** (was 5). New parity suite `tests/test_rmsnorm_parity.py` covers fp32 (1e-5), fp16 and bf16 (2e-2), for Triton, torch.compile, JAX un-jitted and JAX jitted, plus a Triton-vs-JAX cross-check. JAX tests require a CUDA-capable JAX (`jax.devices()` with a CUDA platform) and skip cleanly otherwise.
 
@@ -54,7 +54,7 @@ FlashAttention-style online-softmax forward in Triton (`darkmatter.kernels.atten
 | 4×16×1024×64 | bfloat16 | no | 8.31 ms | 0.627 ms | **0.617 ms** |
 | 2×8×2048×128 | float16 | no | 9.18 ms | **1.245 ms** | 1.613 ms |
 
-Measured honestly: the Triton kernel matches PyTorch SDPA on fp16/bf16 seq=1024 head_dim=64 non-causal (within 1%), and trails SDPA on causal (0.632 vs 0.372 ms — SDPA reaches a vendor-tuned cuDNN/cutlass path on this GPU) and on head_dim=128/seq=2048 (1.613 vs 1.245 ms). The RKL is correct flash attention (online max/sum, fp32 accumulator, causal masking, IEEE `tl.dot` for fp32 inputs), but it is not vendor-tuned; both facts are recorded rather than rounded up.
+Measured: the Triton kernel matches PyTorch SDPA on fp16/bf16 seq=1024 head_dim=64 non-causal (within 1%), and trails SDPA on causal (0.632 vs 0.372 ms — SDPA reaches a vendor-tuned cuDNN/cutlass path on this GPU) and on head_dim=128/seq=2048 (1.613 vs 1.245 ms). The RKL is correct flash attention (online max/sum, fp32 accumulator, causal masking, IEEE `tl.dot` for fp32 inputs), but it is not vendor-tuned; both facts are recorded.
 
 Implementation notes (same dtype semantics as the reference): q/k loads stay in input dtype and `tl.dot` uses tensor cores with fp32 accumulation; the softmax state (running max m, running denominator l, accumulator) is fp32; p is cast to the input dtype for the PV dot; fp32 inputs use `input_precision="ieee"` (TF32 tensor cores otherwise, ~1e-3 error, found by the fp32 parity test).
 
