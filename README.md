@@ -181,6 +181,7 @@ configuration, the run-to-run spread and the environment block.
 | [docs/verification.md](docs/verification.md) | reference semantics, tolerances per dtype, the 57-test breakdown, measured counts, what is not proven |
 | [docs/benchmarks.md](docs/benchmarks.md) | the measured matrix, method, environment, run-to-run spread, reproduction commands |
 | [docs/limits.md](docs/limits.md) | shape and dtype contracts, untested surface, benchmark limits, the distance to an inference engine |
+| [docs/ar/](docs/ar/) | Arabic editions of all four documents, same headings, facts and figures |
 
 Source layout:
 

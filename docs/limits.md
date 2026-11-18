@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 ## What was measured
 
 The GPU work in this repository was measured on one device:
