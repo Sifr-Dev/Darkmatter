@@ -179,7 +179,7 @@ GPU ليس دليلًا على صحة GPU.
 
 ## المعمارية والتنفيذ
 
-```
+```text
 src/darkmatter/kernels/rmsnorm.py               مرجع RMSNorm
 src/darkmatter/kernels/rmsnorm_triton.py        نواة Triton مدمجة
 src/darkmatter/kernels/rmsnorm_torch.py         خط أساس torch.compile
