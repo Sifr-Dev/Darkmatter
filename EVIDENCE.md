@@ -6,7 +6,7 @@
 
 Hardware: NVIDIA GeForce RTX 4060 Laptop GPU (capability 8.9, 7.66 GiB), driver 620.70.06, Linux 7.3.4-zen2-2-zen.
 
-Stack: torch 2.15.0+cu132, triton 3.9, Python 3.12.16, `sifr-ml-systems==0.1.0` (editable).
+Stack: torch 2.15.0+cu132, triton 3.9, Python 3.12.16, `darkmatter==0.1.0` (editable).
 
 Protocol: 10 warmup iterations, 100 timed iterations, CUDA events, median reported. Command: `python bench/compare_rmsnorm.py --rows <R> --cols 4096 --dtype <T>`.
 
@@ -45,7 +45,7 @@ Commands: `python -m bench.compare_rmsnorm --rows 4096 --cols 4096 --dtype float
 
 ## 2025-01-06 (update) — Fused attention (`bench/compare_attention.py`)
 
-FlashAttention-style online-softmax forward in Triton (`sifr_ml_systems.kernels.attention_triton`), compared against the naive fp32 einsum reference and PyTorch SDPA (fused CUDA path). Warmup 10, 50 iterations, CUDA events, median. Command pattern: `python -m bench.compare_attention --batch B --heads H --seq S --head-dim D --dtype T [--causal] --backend all`.
+FlashAttention-style online-softmax forward in Triton (`darkmatter.kernels.attention_triton`), compared against the naive fp32 einsum reference and PyTorch SDPA (fused CUDA path). Warmup 10, 50 iterations, CUDA events, median. Command pattern: `python -m bench.compare_attention --batch B --heads H --seq S --head-dim D --dtype T [--causal] --backend all`.
 
 | Shape | dtype | causal | reference | SDPA | Triton fused |
 |---|---|---|---|---|---|

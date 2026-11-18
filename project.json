@@ -1,8 +1,7 @@
 {
   "name": "Darkmatter",
   "displayName": "Darkmatter",
-  "former_name": "subtorch",
-  "package": "sifr-ml-systems",
+  "package": "darkmatter",
   "description": "Reference ML kernels (RMSNorm, fused attention) with cross-framework parity and reproducible benchmark evidence",
   "summary": "Hardware-aware GPU kernel work: Triton RMSNorm and FlashAttention-style attention compared against PyTorch, torch.compile, JAX and SDPA, with raw JSON evidence.",
   "stack": [
