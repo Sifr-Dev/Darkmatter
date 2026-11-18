@@ -29,29 +29,29 @@
 
 ## القدرات الحالية
 
-- **مرجع RMSNorm مع اختبار مطابق للصيغة اليدوية** —
+- **مرجع RMSNorm مع اختبار مطابق للصيغة اليدوية**:
   `src/darkmatter/kernels/rmsnorm.py`، و`tests/test_rmsnorm.py` (5 اختبارات).
-- **RMSNorm مدمج في Triton** (برنامج واحد لكل صف، وتمريرة واحدة) —
+- **RMSNorm مدمج في Triton** (برنامج واحد لكل صف، وتمريرة واحدة):
   `src/darkmatter/kernels/rmsnorm_triton.py`؛ وتكافؤ fp32/fp16/bf16 في
   `tests/test_rmsnorm_parity.py` (13 اختبارًا).
-- **خطوط أساس `torch.compile` وJAX/XLA للدلالات نفسها** — `rmsnorm_torch.py`،
+- **خطوط أساس `torch.compile` وJAX/XLA للدلالات نفسها**: `rmsnorm_torch.py`،
   و`rmsnorm_jax.py`؛ والتكافؤ جزء من المجموعة نفسها. وJAX مجموعة اعتماديات
   اختيارية تُتخطى بنظافة عند غيابها.
-- **Attention أمامي مدمج بـ softmax متصل وتمويه سببي** —
+- **Attention أمامي مدمج بـ softmax متصل وتمويه سببي**:
   `src/darkmatter/kernels/attention_triton.py`؛ وتكافؤ Triton مقابل المرجع
   الساذج مقابل SDPA عبر أنواع البيانات والحالتين السببية وغير السببية والأشكال في
   `tests/test_attention_parity.py` (18 اختبارًا).
-- **مسار صحة على CPU** — `tests/test_attention_cpu.py` (10 اختبارات) واختبارات
+- **مسار صحة على CPU**: `tests/test_attention_cpu.py` (10 اختبارات) واختبارات
   المرجع غير المقيَّدة؛ ويشغّل `pytest -m "not gpu"` عدد 22 اختبارًا بلا CUDA.
-- **أداة قياس بأحداث CUDA مع مخرجات JSON كاملة** — `bench/compare_rmsnorm.py`،
+- **أداة قياس بأحداث CUDA مع مخرجات JSON كاملة**: `bench/compare_rmsnorm.py`،
   و`bench/compare_attention.py`؛ تسجّل الإصدارات وبرنامج التشغيل وبيانات GPU،
   وكل عيّنة، والحد الأدنى والوسيط والمتوسط والحد الأقصى، وp05/p95، وذُرى المخصّص،
   وحدود الخطأ.
-- **CI يفصل CPU عن GPU** — `.github/workflows/ci.yml`: مهمة CPU فقط على مستضيف
+- **CI يفصل CPU عن GPU**: `.github/workflows/ci.yml`: مهمة CPU فقط على مستضيف
   GitHub، ومهمة RTX 4060 اختيارية على مشغّل مستضاف ذاتيًا، و
   `.github/scripts/check-cpu-coverage.py` التي تفشل إذا توقف عمل CPU عن تغطية
   أي وحدة نوى قابلة للتشغيل على CPU.
-- **أدلة مسجّلة** — `EVIDENCE.md` مع JSON الخام وسجل إعادة الإنتاج في
+- **أدلة مسجّلة**: `EVIDENCE.md` مع JSON الخام وسجل إعادة الإنتاج في
   `evidence/2025-01-06-rtx4060/`.
 
 ## المتطلبات والتثبيت
@@ -60,8 +60,17 @@
 - `torch==2.15.0` و`numpy==2.5.5` (اعتماديات أساسية).
 - `triton==3.9.0` عبر المجموعة الاختيارية `bench` لتشغيل نوى Triton والقياسات.
 - `pytest>=9,<10` عبر مجموعة التطوير `dev`.
-- `jax[cuda13]` عبر المجموعة الاختيارية `jax` — غير مثبّتة في البيئة الافتراضية،
-  واختباراتها وقياسها تُتخطى عند غيابها.
+- `jax[cuda13]` عبر المجموعة الاختيارية `jax`، وهي غير مثبّتة في البيئة الافتراضية،
+  فتُتخطى اختباراتها وقياسها عند غيابها.
+
+من المصدر (باستخدام [uv](https://docs.astral.sh/uv/)):
+
+```sh
+git clone https://github.com/Sifr-Dev/Darkmatter.git
+cd Darkmatter
+uv python install 3.12
+uv sync --python 3.12 --frozen --extra bench --group dev --no-group jax
+```
 
 ## البدء السريع
 
@@ -127,11 +136,11 @@ tri = attention_triton(q, k, v, causal=True)
 ### أدوات القياس
 
 ```sh
-# RMSNorm: reference | triton | torch.compile | jax | all
+# RMSNorm: القيم الممكنة reference | triton | torch.compile | jax | all
 .venv/bin/python -m bench.compare_rmsnorm --rows 4096 --cols 4096 \
   --dtype float16 --backend all --output evidence/run/rmsnorm.json
 
-# Attention: batch | heads | seq | head-dim | dtype | causal
+# Attention: القيم الممكنة batch | heads | seq | head-dim | dtype | causal
 .venv/bin/python -m bench.compare_attention --batch 4 --heads 16 --seq 1024 \
   --head-dim 64 --dtype float16 --causal --output evidence/run/attention.json
 ```
@@ -252,19 +261,19 @@ Attention أمامي، حزمة 4 × 16 رأسًا × 1024 طولًا × 64 بُ
 
 ## الأدلة
 
-- [`EVIDENCE.md`](EVIDENCE.md) — سجل القياسات والمنهجية وأوامر إعادة الإنتاج.
-- [`evidence/2025-01-06-rtx4060/`](evidence/2025-01-06-rtx4060/) — JSON الخام
+- [`EVIDENCE.md`](EVIDENCE.md): سجل القياسات والمنهجية وأوامر إعادة الإنتاج.
+- [`evidence/2025-01-06-rtx4060/`](evidence/2025-01-06-rtx4060/): JSON الخام
   وسجل إعادة الإنتاج على GPU وسجلات CPU.
 
 ## التوثيق
 
-- [`README.md`](README.md) — النسخة الإنجليزية من هذا الملف.
+- [`README.md`](README.md): النسخة الإنجليزية من هذا الملف.
 - لا يوجد مجلد `docs/` منفصل في هذا المستودع؛ التوثيق كله في README و`EVIDENCE.md`.
 
 النسخة الإنجليزية هي المرجع عند أي اختلاف في الصياغة.
 
 ## الترخيص
 
-MIT — انظر `LICENSE`.
+MIT، انظر `LICENSE`.
 
 </div>
