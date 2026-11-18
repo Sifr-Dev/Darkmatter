@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Darkmatter is two fused forward kernels and the machinery that holds them to a
 numerical contract. Nothing in the package trains, schedules or serves a model.
 The value of the repository is the pair of kernels, the reference semantics they
