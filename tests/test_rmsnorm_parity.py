@@ -13,7 +13,7 @@ require a CUDA-capable JAX install.
 import pytest
 import torch
 
-from sifr_ml_systems.kernels.rmsnorm import rmsnorm
+from darkmatter.kernels.rmsnorm import rmsnorm
 
 pytestmark = [
     pytest.mark.gpu,
@@ -29,7 +29,7 @@ def _reference(x, weight, eps=1e-6):
 def test_triton_matches_reference_cuda(dtype, tolr) -> None:
     triton = pytest.importorskip("triton")
     del triton
-    from sifr_ml_systems.kernels.rmsnorm_triton import rmsnorm_triton
+    from darkmatter.kernels.rmsnorm_triton import rmsnorm_triton
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=dtype)
@@ -42,7 +42,7 @@ def test_triton_matches_reference_cuda(dtype, tolr) -> None:
 
 @pytest.mark.parametrize("dtype,tolr", [(torch.float32, 1e-5), (torch.float16, 2e-2), (torch.bfloat16, 2e-2)])
 def test_torch_compile_matches_reference_cuda(dtype, tolr) -> None:
-    from sifr_ml_systems.kernels.rmsnorm_torch import rmsnorm_compiled
+    from darkmatter.kernels.rmsnorm_torch import rmsnorm_compiled
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=dtype)
@@ -63,12 +63,12 @@ def _to_jax(tensor):
 @pytest.mark.parametrize("dtype,tolr", [(torch.float32, 1e-5), (torch.float16, 2e-2), (torch.bfloat16, 2e-2)])
 def test_jax_unjitted_matches_reference_cuda(dtype, tolr) -> None:
     jax = pytest.importorskip("jax")
-    from sifr_ml_systems.kernels.rmsnorm_jax import jax_available
+    from darkmatter.kernels.rmsnorm_jax import jax_available
 
     if not jax_available():
         pytest.skip("JAX has no CUDA device in this environment")
 
-    from sifr_ml_systems.kernels.rmsnorm_jax import rmsnorm_jax
+    from darkmatter.kernels.rmsnorm_jax import rmsnorm_jax
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=dtype)
@@ -85,12 +85,12 @@ def test_jax_unjitted_matches_reference_cuda(dtype, tolr) -> None:
 @pytest.mark.parametrize("dtype,tolr", [(torch.float32, 1e-5), (torch.float16, 2e-2), (torch.bfloat16, 2e-2)])
 def test_jax_jitted_matches_reference_cuda(dtype, tolr) -> None:
     jax = pytest.importorskip("jax")
-    from sifr_ml_systems.kernels.rmsnorm_jax import jax_available
+    from darkmatter.kernels.rmsnorm_jax import jax_available
 
     if not jax_available():
         pytest.skip("JAX has no CUDA device in this environment")
 
-    from sifr_ml_systems.kernels.rmsnorm_jax import rmsnorm_jax_jit
+    from darkmatter.kernels.rmsnorm_jax import rmsnorm_jax_jit
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=dtype)
@@ -107,11 +107,11 @@ def test_jax_jitted_matches_reference_cuda(dtype, tolr) -> None:
 def test_triton_and_jax_agree_with_each_other_cuda() -> None:
     pytest.importorskip("triton")
     jax = pytest.importorskip("jax")
-    from sifr_ml_systems.kernels.rmsnorm_jax import jax_available, rmsnorm_jax_jit
+    from darkmatter.kernels.rmsnorm_jax import jax_available, rmsnorm_jax_jit
 
     if not jax_available():
         pytest.skip("JAX has no CUDA device in this environment")
-    from sifr_ml_systems.kernels.rmsnorm_triton import rmsnorm_triton
+    from darkmatter.kernels.rmsnorm_triton import rmsnorm_triton
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=torch.float16)
