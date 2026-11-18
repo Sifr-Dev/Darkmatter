@@ -75,8 +75,8 @@
 ```sh
 uv python install 3.12
 uv sync --python 3.12 --frozen --extra bench --group dev --no-group jax
-.venv/bin/python -m pytest -q                 # CPU + GPU عند توفر CUDA
-.venv/bin/python -m pytest -q -m "not gpu"    # CPU فقط
+.venv/bin/python -m pytest -q                 # CPU + GPU when CUDA is available
+.venv/bin/python -m pytest -q -m "not gpu"    # CPU only
 ```
 
 بيئة CPU صريحة (تُثبت أيضًا أن اختبارات CUDA لا تنجح بصمت على حزمة CUDA):
@@ -102,8 +102,8 @@ from darkmatter import attention_reference, attention_sdpa, attention_triton
 x = torch.randn(4096, 4096, device="cuda", dtype=torch.float16)
 w = torch.ones(4096, device="cuda", dtype=torch.float16)
 
-ref = rmsnorm(x, w)             # مرجع PyTorch (غير مدمج)
-fused = rmsnorm_triton(x, w)    # نواة Triton مدمجة، على CUDA فقط
+ref = rmsnorm(x, w)
+fused = rmsnorm_triton(x, w)
 
 q = torch.randn(4, 16, 1024, 64, device="cuda", dtype=torch.float16)
 k = torch.randn_like(q)
@@ -113,6 +113,9 @@ naive = attention_reference(q, k, v, causal=True)
 sdpa = attention_sdpa(q, k, v, causal=True)
 tri = attention_triton(q, k, v, causal=True)
 ```
+
+`rmsnorm` هو المرجع الدلالي غير المدمج، و`rmsnorm_triton` نواة Triton مدمجة تعمل
+على CUDA فقط.
 
 ### مرجع واجهة البرمجة (API)
 
@@ -135,7 +138,7 @@ tri = attention_triton(q, k, v, causal=True)
 .venv/bin/python -m bench.compare_rmsnorm --rows 4096 --cols 4096 \
   --dtype float16 --backend all --output evidence/run/rmsnorm.json
 
-# Attention: عبر البُعد والرأس والطول ونوع البيانات والسببية
+# Attention: batch | heads | seq | head-dim | dtype | causal
 .venv/bin/python -m bench.compare_attention --batch 4 --heads 16 --seq 1024 \
   --head-dim 64 --dtype float16 --causal --output evidence/run/attention.json
 ```
