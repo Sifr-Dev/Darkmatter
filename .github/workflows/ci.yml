@@ -39,7 +39,7 @@ jobs:
         run: |
           .venv-cpu/bin/python -c 'import torch; assert not torch.cuda.is_available(); assert torch.version.cuda is None'
           .venv-cpu/bin/python -m pytest -q -m "not gpu"
-      # 32 of 44 tests are CUDA-gated. Without this, the CPU job would keep
+      # 35 of 57 tests are CUDA-gated. Without this, the CPU job would keep
       # passing even if a kernel lost its last ungated test.
       - name: Verify CPU-selected tests cover the CPU-capable kernels
         run: .venv-cpu/bin/python .github/scripts/check-cpu-coverage.py
