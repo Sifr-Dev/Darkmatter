@@ -10,8 +10,8 @@ import argparse
 
 import torch
 
-from sifr_ml_systems.bench import cuda_time, environment_info, error_metrics, require_cuda, write_json
-from sifr_ml_systems.kernels.attention import attention_reference, attention_sdpa
+from darkmatter.bench import cuda_time, environment_info, error_metrics, require_cuda, write_json
+from darkmatter.kernels.attention import attention_reference, attention_sdpa
 
 
 def parse_args() -> argparse.Namespace:
@@ -75,7 +75,7 @@ def main() -> None:
 
     if want_all or args.backend == "triton":
         if device.type == "cuda":
-            from sifr_ml_systems.kernels.attention_triton import attention_triton
+            from darkmatter.kernels.attention_triton import attention_triton
 
             measure("triton_fused", lambda: attention_triton(q, k, v, causal=args.causal))
         else:

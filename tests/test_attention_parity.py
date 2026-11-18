@@ -11,7 +11,7 @@ CUDA-only tests skip cleanly on CPU-only hosts.
 import pytest
 import torch
 
-from sifr_ml_systems.kernels.attention import attention_reference, attention_sdpa
+from darkmatter.kernels.attention import attention_reference, attention_sdpa
 
 pytestmark = [
     pytest.mark.gpu,
@@ -23,7 +23,7 @@ pytestmark = [
 @pytest.mark.parametrize("causal", [False, True])
 def test_triton_matches_reference_cuda(dtype, tolr, causal) -> None:
     pytest.importorskip("triton")
-    from sifr_ml_systems.kernels.attention_triton import attention_triton
+    from darkmatter.kernels.attention_triton import attention_triton
 
     torch.manual_seed(0)
     q = torch.randn(2, 4, 128, 64, device="cuda", dtype=dtype)
@@ -39,7 +39,7 @@ def test_triton_matches_reference_cuda(dtype, tolr, causal) -> None:
 @pytest.mark.parametrize("causal", [False, True])
 def test_triton_matches_sdpa_cuda(dtype, tolr, causal) -> None:
     pytest.importorskip("triton")
-    from sifr_ml_systems.kernels.attention_triton import attention_triton
+    from darkmatter.kernels.attention_triton import attention_triton
 
     torch.manual_seed(0)
     q = torch.randn(2, 4, 128, 64, device="cuda", dtype=dtype)
@@ -55,7 +55,7 @@ def test_triton_matches_sdpa_cuda(dtype, tolr, causal) -> None:
 @pytest.mark.parametrize("seq_len", [256, 1024])
 def test_triton_scales_cuda(head_dim, seq_len) -> None:
     pytest.importorskip("triton")
-    from sifr_ml_systems.kernels.attention_triton import attention_triton
+    from darkmatter.kernels.attention_triton import attention_triton
 
     torch.manual_seed(0)
     q = torch.randn(2, 2, seq_len, head_dim, device="cuda", dtype=torch.float16)
@@ -69,7 +69,7 @@ def test_triton_scales_cuda(head_dim, seq_len) -> None:
 
 def test_triton_rejects_mismatched_shapes_cuda() -> None:
     pytest.importorskip("triton")
-    from sifr_ml_systems.kernels.attention_triton import attention_triton
+    from darkmatter.kernels.attention_triton import attention_triton
 
     q = torch.randn(1, 1, 32, 64, device="cuda", dtype=torch.float16)
     k = torch.randn(1, 1, 64, 64, device="cuda", dtype=torch.float16)
