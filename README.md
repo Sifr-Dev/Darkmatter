@@ -12,6 +12,12 @@ Hardware-aware machine-learning kernels with reproducible, cross-framework evide
 
 The distribution and import package are both `darkmatter`.
 
+<p>
+  <a href="README.ar.md"><img alt="Negative" src="assets/negative-mark.svg" width="34" height="34"></a>
+  <br>
+  <sub><strong>Negative</strong> · portfolio mark · <a href="README.ar.md">العربية</a> · <strong>English</strong></sub>
+</p>
+
 ## What it is
 
 Darkmatter studies and implements computation below the high-level framework
