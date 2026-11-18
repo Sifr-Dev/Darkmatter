@@ -1,6 +1,6 @@
 """torch.compile'd RMSNorm baseline.
 
-Same math as `rmsnorm.rmsnorm` — useful as the strongest "free" baseline:
+Same math as `rmsnorm.rmsnorm`, useful as the strongest "free" baseline:
 whatever Inductor/Triton autogeneration can do without a hand-written
 kernel. Compilation happens on first call; callers should count
 compilation inside their warm-up, not their timed loop.
