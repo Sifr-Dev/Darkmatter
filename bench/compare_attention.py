@@ -36,10 +36,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    if min(args.batch, args.heads, args.seq, args.head_dim) <= 0:
+    if args.batch <= 0 or args.heads <= 0 or args.seq <= 0 or args.head_dim <= 0:
         raise ValueError("all shape dimensions must be positive")
-    if args.seq % 32:
-        raise ValueError("seq must be a multiple of 32 for the current Triton kernel")
+    block_m = 64 if args.head_dim <= 64 else 32
+    if args.seq % block_m:
+        raise ValueError(f"seq must be a multiple of {block_m} for head_dim {args.head_dim}")
     dtype = getattr(torch, args.dtype)
     device = require_cuda() if args.device == "cuda" else torch.device("cpu")
 
