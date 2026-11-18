@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 Every number on this page was produced on the GPU named below by the command in
 [Reproduce](#reproduce). The matrix is eight configurations across two kernels,
 each repeated five times. The tables are generated from the same run by
