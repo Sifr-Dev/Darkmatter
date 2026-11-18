@@ -117,13 +117,36 @@ def error_metrics(out: torch.Tensor, expected: torch.Tensor, rtol: float, atol: 
     }
 
 
+def sm_clock_mhz() -> int | None:
+    """Current SM clock in MHz, when nvidia-smi can report one."""
+    try:
+        completed = subprocess.run(
+            ["nvidia-smi", "--query-gpu=clocks.sm", "--format=csv,noheader,nounits"],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return int(completed.stdout.strip().splitlines()[0])
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        return None
+
+
 def cuda_time(
     fn: Callable[[], Any],
     warmup: int = 10,
     iterations: int = 100,
     device: torch.device | str | None = None,
+    clock_warmup_ms: float = 1000.0,
 ) -> dict[str, Any]:
-    """Time each call, synchronizing around events; retain samples and peaks."""
+    """Time each call, synchronizing around events; retain samples and peaks.
+
+    A short kernel measured from cold leaves the GPU at its idle clock and
+    reports a number that no saturated workload would see. Before the timed
+    loop, `fn` is run for `clock_warmup_ms` of wall time without synchronising,
+    which holds the device under load long enough for its clocks to settle. The
+    SM clock read after the timed loop is recorded with the result.
+    """
     if warmup < 0 or iterations <= 0:
         raise ValueError("warmup must be >= 0 and iterations must be > 0")
     device = (
@@ -139,6 +162,11 @@ def cuda_time(
     for _ in range(warmup):
         fn()
     synchronize()
+    if is_cuda and clock_warmup_ms > 0:
+        clock_deadline = time.perf_counter() + clock_warmup_ms / 1000.0
+        while time.perf_counter() < clock_deadline:
+            fn()
+        synchronize()
     memory: dict[str, int] = {}
     if is_cuda:
         memory["allocated_before_timed_bytes"] = torch.cuda.memory_allocated(device)
@@ -170,6 +198,7 @@ def cuda_time(
         "device": str(device),
         "timing": "cuda_events_per_iteration" if is_cuda else "perf_counter_per_iteration",
         "warmup": warmup,
+        "clock_warmup_ms": clock_warmup_ms if is_cuda else 0.0,
         "iterations": iterations,
         "min_ms": ordered[0],
         "median_ms": statistics.median(samples),
@@ -182,6 +211,7 @@ def cuda_time(
     }
     if memory:
         result["cuda_memory"] = memory
+        result["sm_clock_mhz"] = sm_clock_mhz()
     return result
 
 
@@ -199,4 +229,12 @@ def require_cuda() -> torch.device:
     return torch.device("cuda")
 
 
-__all__ = ["cuda_time", "environment_info", "error_metrics", "quantile", "require_cuda", "write_json"]
+__all__ = [
+    "cuda_time",
+    "environment_info",
+    "error_metrics",
+    "quantile",
+    "require_cuda",
+    "sm_clock_mhz",
+    "write_json",
+]
