@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import torch
 
-from sifr_ml_systems.kernels.rmsnorm import rmsnorm
+from darkmatter.kernels.rmsnorm import rmsnorm
 
 _compiled_cache: dict[float, torch.nn.Module] = {}
 

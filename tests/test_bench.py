@@ -5,8 +5,8 @@ import json
 import pytest
 import torch
 
-import sifr_ml_systems.bench
-from sifr_ml_systems.bench import cuda_time, error_metrics, quantile, write_json
+import darkmatter.bench
+from darkmatter.bench import cuda_time, error_metrics, quantile, write_json
 
 
 def test_cuda_time_cpu_retains_samples_and_dispersion() -> None:
@@ -52,7 +52,7 @@ def test_error_metrics_empty_tensor() -> None:
 
 def test_error_metrics_aggregates_across_host_chunks(monkeypatch) -> None:
     # Force one-element host chunks without allocating a huge test tensor.
-    monkeypatch.setattr(sifr_ml_systems.bench, "HOST_ERROR_CHUNK_ELEMENTS", 1)
+    monkeypatch.setattr(darkmatter.bench, "HOST_ERROR_CHUNK_ELEMENTS", 1)
     expected = torch.zeros(2, 2)
     out = torch.tensor([[0.0, 0.0], [0.25, 0.0]])
     result = error_metrics(out, expected, rtol=0.0, atol=1.0)

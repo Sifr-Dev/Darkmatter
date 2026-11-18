@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from sifr_ml_systems.kernels.rmsnorm import rmsnorm
+from darkmatter.kernels.rmsnorm import rmsnorm
 
 
 def test_rmsnorm_matches_manual_formula() -> None:
@@ -41,7 +41,7 @@ def test_rmsnorm_is_finite_for_large_values() -> None:
 def test_rmsnorm_triton_matches_reference() -> None:
     pytest.importorskip("triton")
 
-    from sifr_ml_systems.kernels.rmsnorm_triton import rmsnorm_triton
+    from darkmatter.kernels.rmsnorm_triton import rmsnorm_triton
 
     torch.manual_seed(0)
     x = torch.randn(256, 1024, device="cuda", dtype=torch.float16)
