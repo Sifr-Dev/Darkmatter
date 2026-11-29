@@ -14,7 +14,7 @@ import math
 import pytest
 import torch
 
-from sifr_ml_systems.kernels.attention import attention_reference, attention_sdpa
+from darkmatter.kernels.attention import attention_reference, attention_sdpa
 
 
 def _randn(batch=2, heads=2, seq=8, head_dim=16, dtype=torch.float32):

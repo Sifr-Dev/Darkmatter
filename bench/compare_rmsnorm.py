@@ -11,8 +11,8 @@ import argparse
 
 import torch
 
-from sifr_ml_systems.bench import cuda_time, environment_info, error_metrics, require_cuda, write_json
-from sifr_ml_systems.kernels.rmsnorm import rmsnorm
+from darkmatter.bench import cuda_time, environment_info, error_metrics, require_cuda, write_json
+from darkmatter.kernels.rmsnorm import rmsnorm
 
 
 def parse_args() -> argparse.Namespace:
@@ -67,14 +67,14 @@ def main() -> None:
 
     if want_all or args.backend == "triton":
         if device.type == "cuda":
-            from sifr_ml_systems.kernels.rmsnorm_triton import rmsnorm_triton
+            from darkmatter.kernels.rmsnorm_triton import rmsnorm_triton
 
             measure("triton_fused", lambda: rmsnorm_triton(x, weight))
         else:
             results["triton_fused"] = {"status": "not_run", "reason": "CUDA required"}
 
     if want_all or args.backend == "torch.compile":
-        from sifr_ml_systems.kernels.rmsnorm_torch import rmsnorm_compiled
+        from darkmatter.kernels.rmsnorm_torch import rmsnorm_compiled
 
         measure("torch_compile", lambda: rmsnorm_compiled(x, weight))
 
@@ -82,7 +82,7 @@ def main() -> None:
         try:
             from jax.dlpack import from_dlpack
 
-            from sifr_ml_systems.kernels.rmsnorm_jax import jax_available, rmsnorm_jax_jit
+            from darkmatter.kernels.rmsnorm_jax import jax_available, rmsnorm_jax_jit
         except ImportError:
             results["jax_jit"] = {"status": "not_run", "reason": "optional JAX dependency group not installed"}
         else:

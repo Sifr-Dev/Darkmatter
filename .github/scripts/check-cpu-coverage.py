@@ -4,7 +4,7 @@
 32 of this project's 54 tests are gated on `torch.cuda.is_available()`, so the
 CPU-only job is the only thing that runs on a stock runner. If a module loses
 its last ungated test, the job still passes while covering nothing. This check
-requires that every module under src/sifr_ml_systems/kernels/ that a CPU test
+requires that every module under src/darkmatter/kernels/ that a CPU test
 can import is actually imported by at least one selected CPU test.
 
 Run it with the CPU interpreter so marker selection matches CI:
@@ -42,7 +42,7 @@ def cpu_selected_tests(python: str) -> list[str]:
 def modules_imported_by(test_ids: list[str]) -> set[str]:
     """Map selected test files to the kernel modules they import."""
     repo = Path(__file__).resolve().parents[2]
-    kernels = repo / "src" / "sifr_ml_systems" / "kernels"
+    kernels = repo / "src" / "darkmatter" / "kernels"
     imported: set[str] = set()
 
     files = {test_id.split("::")[0] for test_id in test_ids}
@@ -66,7 +66,7 @@ def main() -> int:
         sys.exit("error: the CPU-only selection matched no tests")
 
     repo = Path(__file__).resolve().parents[2]
-    kernels = repo / "src" / "sifr_ml_systems" / "kernels"
+    kernels = repo / "src" / "darkmatter" / "kernels"
     if not kernels.is_dir():
         sys.exit(f"error: {kernels} not found")
 
