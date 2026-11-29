@@ -10,8 +10,7 @@ Hardware-aware machine-learning kernels with reproducible, cross-framework evide
   <img alt="License: MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043">
 </p>
 
-> Distribution/package name remains `sifr-ml-systems` and the import package
-> remains `sifr_ml_systems`; the product name is Darkmatter.
+The distribution and import package are both `darkmatter`.
 
 ## What it is
 
@@ -24,15 +23,15 @@ JAX and SDPA. It is a kernel and evidence project, not a training framework.
 ## Current capabilities
 
 - **RMSNorm reference with a matching manual-formula test** —
-  `src/sifr_ml_systems/kernels/rmsnorm.py`, `tests/test_rmsnorm.py` (5 tests).
+  `src/darkmatter/kernels/rmsnorm.py`, `tests/test_rmsnorm.py` (5 tests).
 - **Fused Triton RMSNorm** (one program per row, single pass) —
-  `src/sifr_ml_systems/kernels/rmsnorm_triton.py`; fp32/fp16/bf16 parity in
+  `src/darkmatter/kernels/rmsnorm_triton.py`; fp32/fp16/bf16 parity in
   `tests/test_rmsnorm_parity.py` (13 tests).
 - **`torch.compile` and JAX/XLA baselines for the same semantics** —
   `rmsnorm_torch.py`, `rmsnorm_jax.py`; parity is part of the same suite. JAX is
   an optional dependency group and skips cleanly when absent.
 - **Fused attention forward with online softmax and causal masking** —
-  `src/sifr_ml_systems/kernels/attention_triton.py`; Triton vs naive reference vs
+  `src/darkmatter/kernels/attention_triton.py`; Triton vs naive reference vs
   SDPA parity across dtypes, causal/non-causal and shapes in
   `tests/test_attention_parity.py` (18 tests).
 - **CPU correctness path** — `tests/test_attention_cpu.py` (10 tests) and the
@@ -117,13 +116,13 @@ between recorded runs; no universal backend ranking is claimed.
 ## Architecture
 
 ```
-src/sifr_ml_systems/kernels/rmsnorm.py          reference RMSNorm
-src/sifr_ml_systems/kernels/rmsnorm_triton.py   fused Triton kernel
-src/sifr_ml_systems/kernels/rmsnorm_torch.py    torch.compile baseline
-src/sifr_ml_systems/kernels/rmsnorm_jax.py      JAX reference / jit
-src/sifr_ml_systems/kernels/attention.py        naive attention reference
-src/sifr_ml_systems/kernels/attention_triton.py online-softmax fused attention
-src/sifr_ml_systems/bench.py                   benchmark measurement helpers
+src/darkmatter/kernels/rmsnorm.py               reference RMSNorm
+src/darkmatter/kernels/rmsnorm_triton.py        fused Triton kernel
+src/darkmatter/kernels/rmsnorm_torch.py         torch.compile baseline
+src/darkmatter/kernels/rmsnorm_jax.py           JAX reference / jit
+src/darkmatter/kernels/attention.py             naive attention reference
+src/darkmatter/kernels/attention_triton.py      online-softmax fused attention
+src/darkmatter/bench.py                         benchmark measurement helpers
 bench/                                          CLI comparators, JSON output
 tests/                                          CPU and CUDA-gated parity suites
 evidence/                                       raw benchmark and correctness JSON
