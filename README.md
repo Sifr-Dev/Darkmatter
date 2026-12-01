@@ -1,7 +1,5 @@
 # Darkmatter
 
-Hardware-aware machine-learning kernels with reproducible, cross-framework evidence.
-
 <p>
   <a href="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/PYTHON-3.12-3776ab?logo=python&logoColor=white">
@@ -10,21 +8,25 @@ Hardware-aware machine-learning kernels with reproducible, cross-framework evide
   <img alt="License: MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043">
 </p>
 
-The distribution and import package are both `darkmatter`.
+**English** | [العربية](README.ar.md)
 
-<p>
-  <a href="README.ar.md"><img alt="Negative" src="assets/negative-mark.svg" width="34" height="34"></a>
-  <br>
-  <sub><strong>Negative</strong> · portfolio mark · <a href="README.ar.md">العربية</a> · <strong>English</strong></sub>
-</p>
+Two fused GPU kernels, RMSNorm and FlashAttention-2-style attention, written in
+Triton, with tests and a benchmark harness that compares them to PyTorch,
+`torch.compile`, JAX and SDPA. It is a kernel and evidence project, not a
+training framework.
+
+Requires Python 3.12 and PyTorch 2.15. A CUDA GPU is needed for the GPU tests
+and benchmarks. The CPU tests run anywhere.
+
+Timings were recorded on one GPU (RTX 4060) with a few shapes. They show the
+way the kernels were measured, not a general speed claim. Raw data is in
+`evidence/`.
 
 ## What it is
 
 Darkmatter studies and implements computation below the high-level framework
 interface: GPU kernels, memory movement, numerical correctness, and measured
-performance. It currently contains two reference-tested fused kernels — RMSNorm
-and FlashAttention-2-style attention — compared against PyTorch, `torch.compile`,
-JAX and SDPA. It is a kernel and evidence project, not a training framework.
+performance.
 
 ## Current capabilities
 
@@ -52,11 +54,20 @@ JAX and SDPA. It is a kernel and evidence project, not a training framework.
 - **Recorded evidence** — `EVIDENCE.md` plus raw JSON and the reproduction log in
   `evidence/2026-11-21-rtx4060/`.
 
+## Install
+
+From source (with [uv](https://docs.astral.sh/uv/)):
+
+```sh
+git clone https://github.com/Sifr-Dev/Darkmatter.git
+cd Darkmatter
+uv python install 3.12
+uv sync --python 3.12 --frozen --extra bench --group dev --no-group jax
+```
+
 ## Quick start
 
 ```sh
-uv python install 3.12
-uv sync --python 3.12 --frozen --extra bench --group dev --no-group jax
 .venv/bin/python -m pytest -q                 # CPU + GPU when CUDA is available
 .venv/bin/python -m pytest -q -m "not gpu"    # CPU only
 ```
@@ -75,19 +86,16 @@ uv pip install --python .venv-cpu/bin/python -e . --group dev
 
 ## Verification
 
-Run on this host (NVIDIA RTX 4060 Laptop, driver 620.70.06, Python 3.12.16,
-torch 2.15.0+cu132, Triton 3.9.0):
-
 ```sh
 .venv/bin/python -m pytest -q
 .venv-cpu/bin/python -m pytest -q -m "not gpu"
 .venv-cpu/bin/python .github/scripts/check-cpu-coverage.py
 ```
 
-Observed: **54 passed, 0 failed** in the CUDA environment (22 CPU + 32 GPU
-parity tests); **22 passed, 32 deselected** in the CPU-only environment; the
-coverage check reports `22 CPU-selected tests cover 3 kernel modules` and exits
-0. A skipped GPU test is not evidence of GPU correctness.
+**54 passed, 0 failed** in the CUDA environment (22 CPU + 32 GPU parity tests);
+**22 passed, 32 deselected** in the CPU-only environment; the coverage check
+reports `22 CPU-selected tests cover 3 kernel modules` and exits 0. A skipped
+GPU test is not evidence of GPU correctness.
 
 ## Benchmarks
 
@@ -138,14 +146,14 @@ evidence/                                       raw benchmark and correctness JS
 
 - Two kernels only; no training loop, optimizer, dataloader or model runtime.
 - GPU correctness is proven on the tested RTX 4060 class device only; other
-  architectures are unverified.
+  architectures are not tested.
 - Benchmarks are kernel-level and shape-specific; do not extrapolate them to
   end-to-end transformer throughput.
 - The CUDA CI job requires a self-hosted runner and is opt-in, not a hosted-GPU claim.
 - JAX is optional and absent from the default environment; JAX tests and the JAX
   benchmark skip when it is not installed.
 
-## Roadmap (NOT IMPLEMENTED)
+## What it does not do
 
 - cuBLAS/`torch.compile` vs hand-written Triton reductions on more shapes.
 - A systematic BF16 vs FP32 precision/throughput surface.

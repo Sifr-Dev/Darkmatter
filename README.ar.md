@@ -2,17 +2,7 @@
 
 # Darkmatter
 
-نوى (kernels) تعلّم آلي واعية بالعتاد، مع أدلة صحيحة قابلة لإعادة الإنتاج وعابرة للأطر.
-
-**Negative** · مشروع من محفظة Negative · <a href="README.md">English</a> · <strong>العربية</strong>
-
-<p>
-  <a href="README.md"><img alt="Negative" src="assets/negative-mark.svg" width="34" height="34"></a>
-  <br>
-  <sub><a href="README.md">English</a> · العربية</sub>
-</p>
-
-</div>
+[English](README.md) | **العربية**
 
 <p>
   <a href="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml/badge.svg"></a>
@@ -22,17 +12,20 @@
   <img alt="الترخيص: MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043">
 </p>
 
-اسم التوزيع واسم الاستيراد كلاهما `darkmatter`.
+نواتان GPU مدمجتان، هما RMSNorm وانتباه بأسلوب FlashAttention-2، مكتوبتان
+بـ Triton، مع اختبارات وأداة قياس تقارنهما بـ PyTorch و`torch.compile` وJAX
+وSDPA. هو مشروع نوى وأدلة وليس إطار تدريب.
 
-هذا المستند مكتوب من اليمين إلى اليسار؛ الأوامر والمسارات وأسماء المعرّفات تبقى
-بالاتجاه اللاتيني داخل كتل الشيفرة، وهي المعتمدة عند النسخ والتنفيذ.
+يتطلب Python 3.12 وPyTorch 2.15. يلزم GPU يدعم CUDA لاختبارات GPU والقياس.
+تعمل اختبارات المعالج في أي جهاز.
+
+سُجّلت الأزمنة على بطاقة واحدة (RTX 4060) ولعدد قليل من الأشكال. هي تُظهر طريقة
+القياس وليست ادعاء سرعة عامًا. البيانات الخام في `evidence/`.
 
 ## ما هو Darkmatter
 
 يدرس Darkmatter الحوسبة التي تقع تحت واجهة الأطر عالية المستوى وينفّذها: نوى GPU،
-ونقل الذاكرة، والصحة العددية، والأداء المقيس. ويحتوي حاليًا على نواتين مدمجتين
-مُختبَرتين مقابل مرجع — RMSNorm وattention على طراز FlashAttention-2 — تُقارنان
-بـ PyTorch و`torch.compile` وJAX وSDPA. إنه مشروع نوى وأدلة، لا إطار تدريب.
+ونقل الذاكرة، والصحة العددية، والأداء المقيس.
 
 ## القدرات الحالية
 
@@ -158,17 +151,14 @@ CUDA عند القياس على GPU. تُكتب الأدوات عبر
 
 ## التحقق والاختبار
 
-شُغّل على هذا الجهاز (NVIDIA RTX 4060 Laptop، برنامج التشغيل 620.73.04،
-Python 3.12.16، torch 2.15.0+cu132، Triton 3.9.0):
-
 ```sh
 .venv/bin/python -m pytest -q
 .venv-cpu/bin/python -m pytest -q -m "not gpu"
 .venv-cpu/bin/python .github/scripts/check-cpu-coverage.py
 ```
 
-النتيجة المرصودة: **54 ناجحًا، 0 فاشل** في بيئة CUDA (22 على CPU + 32 اختبار
-تكافؤ على GPU)؛ و**22 ناجحًا، 32 مستبعدًا** في بيئة CPU فقط؛ ويفيد فحص التغطية
+**54 ناجحًا، 0 فاشل** في بيئة CUDA (22 على CPU + 32 اختبار تكافؤ على GPU)؛
+و**22 ناجحًا، 32 مستبعدًا** في بيئة CPU فقط؛ ويفيد فحص التغطية
 `22 CPU-selected tests cover 3 kernel modules` ويخرج 0. والاختبار المتخطّى على
 GPU ليس دليلًا على صحة GPU.
 
@@ -253,7 +243,7 @@ Attention أمامي، حزمة 4 × 16 رأسًا × 1024 طولًا × 64 بُ
   مستضافًا.
 - JAX اختياري وغائب من البيئة الافتراضية؛ واختباراته وقياسه يُتخطّيان عند غيابه.
 
-## خارطة الطريق (غير مُنفّذ)
+## ما لا يفعله
 
 - مقارنة cuBLAS/`torch.compile` مع اختزالات Triton المكتوبة يدويًا على أشكال أكثر.
 - سطح منهجي لدقة/إنتاجية BF16 مقابل FP32.
@@ -276,3 +266,5 @@ Attention أمامي، حزمة 4 × 16 رأسًا × 1024 طولًا × 64 بُ
 ## الترخيص
 
 MIT — انظر `LICENSE`.
+
+</div>
