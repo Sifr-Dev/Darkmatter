@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 Correctness here means one thing: an accelerated implementation produces the
 same values as a readable reference, within a stated bound, on every shape and
 dtype the test suite covers. Speed without that is not a result.
