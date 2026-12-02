@@ -12,7 +12,6 @@ __all__ = [
     "rmsnorm",
     "rmsnorm_triton",
     "triton_available",
-    "rmsnorm_torch" ,
     "rmsnorm_compiled",
     "rmsnorm_jax",
     "rmsnorm_jax_jit",
