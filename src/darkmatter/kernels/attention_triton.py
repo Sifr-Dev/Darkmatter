@@ -121,12 +121,18 @@ def attention_triton(
         msg = f"head_dim must be one of 16/32/64/128; got {head_dim}"
         raise ValueError(msg)
 
+    # The kernel loads query tiles without a row mask, so a partial tile would
+    # read and write past the tensor. Require whole tiles instead of guessing.
+    block_m = 64 if head_dim <= 64 else 32
+    if seq_len % block_m:
+        msg = f"seq must be a multiple of {block_m} for head_dim {head_dim}; got {seq_len}"
+        raise ValueError(msg)
+
     q_c = q.contiguous().view(batch * heads, seq_len, head_dim)
     k_c = k.contiguous().view(batch * heads, seq_len, head_dim)
     v_c = v.contiguous().view(batch * heads, seq_len, head_dim)
 
     out = torch.empty_like(q_c)
-    block_m = 64 if head_dim <= 64 else 32
     block_n = 32
 
     grid = (triton.cdiv(seq_len, block_m), batch * heads)
