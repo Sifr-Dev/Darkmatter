@@ -1,4 +1,4 @@
-<img src=".github/assets/readme-header-dark.png" alt="Sifr" width="100%">
+<p align="center"><img src="assets/brand/product.svg" alt="Darkmatter" width="64" height="64"></p>
 
 # Darkmatter
 
@@ -190,6 +190,8 @@ src/darkmatter/bench.py    timing, error metrics, environment capture
 bench/                     comparator CLIs and the benchmark matrix
 tests/                     CPU contract tests and CUDA parity tests
 ```
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/darkmatter/">Darkmatter</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## Licence
 
