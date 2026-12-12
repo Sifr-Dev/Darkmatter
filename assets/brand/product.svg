@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#020307"/><path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/><g transform="translate(32 32) scale(1.1131) translate(-32 -32)">
-<g clip-path="url(#clip0_6_5820)">
-
-
-<path d="M32 53.3333C43.782 53.3333 53.3333 43.7821 53.3333 32C53.3333 20.2179 43.782 10.6667 32 10.6667C20.2179 10.6667 10.6666 20.2179 10.6666 32C10.6666 43.7821 20.2179 53.3333 32 53.3333Z" fill="#020307"/>
-<path d="M41.6 39.4667C49.8474 39.4667 56.5333 32.7808 56.5333 24.5333C56.5333 16.2859 49.8474 9.60001 41.6 9.60001C33.3525 9.60001 26.6666 16.2859 26.6666 24.5333C26.6666 32.7808 33.3525 39.4667 41.6 39.4667Z" fill="#E8EDE9"/>
-<path d="M46.9333 47.7333C48.5534 47.7333 49.8667 46.42 49.8667 44.8C49.8667 43.18 48.5534 41.8667 46.9333 41.8667C45.3133 41.8667 44 43.18 44 44.8C44 46.42 45.3133 47.7333 46.9333 47.7333Z" fill="#F93A7A"/>
-</g>
-<defs>
-<clipPath id="clip0_6_5820">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="darkmatter emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><circle cx="50" cy="50" r="30" fill="#0D0F17"/><circle cx="58" cy="44" r="16" fill="#2346F5"/><circle cx="34" cy="62" r="6" fill="#DC3522"/></svg>
