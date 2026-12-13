@@ -228,5 +228,4 @@ matrix says which backends it could not measure.
 
 These are kernel timings for the shapes listed, on one laptop GPU, in a desktop
 session. They are not a model throughput claim and they do not transfer to other
-cards. `docs/limits.md` states what the kernels do not cover and what would be
-needed to go from two kernels to an inference engine.
+cards. 
