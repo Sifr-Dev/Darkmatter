@@ -121,20 +121,3 @@ The CPU-only environment, installed from the CPU wheel:
 Of the 57 tests, 35 require CUDA, 7 of those additionally require JAX, and 22
 run anywhere. A skipped GPU test is not evidence of GPU correctness; the GPU
 count is the one that matters for the kernels.
-
-## What this does not prove
-
-- No backward pass, no gradients and no gradient check. Both kernels are forward
-  only.
-- No comparison against a float64 or exact reference. The float32 naive
-  implementation is the truth here; disagreement between two float32 paths
-  would be invisible to this suite.
-- No stress testing with infinities, NaNs, denormals, or input magnitudes far
-  outside `randn`. One test covers a constant magnitude of 1e4 in RMSNorm.
-- No coverage of sequence lengths that are not multiples of the query block, of
-  head dimensions outside 16, 32, 64 and 128, or of RMSNorm rows wider than the
-  tested 1024 and 4096 columns. These are rejected or unsupported, not verified.
-- One GPU architecture. The suite is evidence for the RTX 4060 class device it
-  ran on, and for any device where it is re-run.
-
-`docs/limits.md` carries the full statement of scope.

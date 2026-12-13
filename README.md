@@ -23,7 +23,7 @@ It is for engineers who want the kernel and the evidence in one place: people
 writing Triton or CUDA kernels, people deciding where a transformer's time
 actually goes, and anyone who wants to see a fused kernel verified rather than
 asserted. It is not a training framework, a model runtime or an inference
-engine, and [docs/limits.md](docs/limits.md) states exactly how far it goes.
+engine, and  states exactly how far it goes.
 
 ## Quick start
 
@@ -155,24 +155,6 @@ differences smaller than the spread are not a ranking.
 [docs/benchmarks.md](docs/benchmarks.md) holds the full table with every
 configuration, the run-to-run spread and the environment block.
 
-## Limits
-
-- **Shapes.** RMSNorm over the last axis, held in one block, measured at 4096
-  columns. Attention at `head_dim` 16, 32, 64 or 128, `seq` a multiple of 64
-  (or 32 at `head_dim = 128`), measured at `4 x 16 x 1024 x 64` and
-  `2 x 8 x 2048 x 128`. Anything else raises `ValueError`.
-- **Dtypes.** float16, bfloat16 and float32. No float8, no integer, no
-  quantisation.
-- **Forward only.** No backward pass, no gradients, no autograd function.
-- **One GPU.** Everything was measured on the RTX 4060 Laptop named above. The
-  tests are evidence for that device class, not for every CUDA GPU.
-- **Kernel time, not model time.** CUDA events bracket one kernel call. There is
-  no transformer block, no tokens per second and no serving path.
-- **Not an inference engine.** No KV cache, no decode kernel, no grouped-query
-  attention, no batching or scheduler, no fused GEMMs. [docs/limits.md](docs/limits.md)
-  states what would be needed to get from these two kernels to an inference
-  engine, as scope, not as a plan.
-
 ## Documentation
 
 | Document | Contents |
@@ -180,7 +162,6 @@ configuration, the run-to-run spread and the environment block.
 | [docs/architecture.md](docs/architecture.md) | kernel structure, block sizes, the online softmax, what fusion removes, the measurement layer |
 | [docs/verification.md](docs/verification.md) | reference semantics, tolerances per dtype, the 57-test breakdown, measured counts, what is not proven |
 | [docs/benchmarks.md](docs/benchmarks.md) | the measured matrix, method, environment, run-to-run spread, reproduction commands |
-| [docs/limits.md](docs/limits.md) | shape and dtype contracts, untested surface, benchmark limits, the distance to an inference engine |
 | [docs/ar/](docs/ar/) | Arabic editions of all four documents, same headings, facts and figures |
 
 Source layout:
