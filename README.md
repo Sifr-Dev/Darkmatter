@@ -1,15 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/darkmatter/main/.github/banner.svg" alt="Darkmatter" width="72" height="72"></p>
-
 # Darkmatter
-
-<p>
-  <a href="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sifr-Dev/Darkmatter/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Python 3.12" src="https://img.shields.io/badge/PYTHON-3.12-3776ab?logo=python&logoColor=white">
-  <img alt="PyTorch 2.15" src="https://img.shields.io/badge/PYTORCH-2.15-ee4c2c?logo=pytorch&logoColor=white">
-  <img alt="Triton 3.9" src="https://img.shields.io/badge/TRITON-3.9-6ba539">
-  <img alt="Tests: 57" src="https://img.shields.io/badge/TESTS-57-39c5cf">
-  <img alt="License: MIT" src="https://img.shields.io/badge/LICENSE-MIT-2ea043">
-</p>
 
 **English** | [العربية](README.ar.md)
 
@@ -23,7 +12,7 @@ It is for engineers who want the kernel and the evidence in one place: people
 writing Triton or CUDA kernels, people deciding where a transformer's time
 actually goes, and anyone who wants to see a fused kernel verified rather than
 asserted. It is not a training framework, a model runtime or an inference
-engine, and  states exactly how far it goes.
+engine, and states exactly how far it goes.
 
 ## Quick start
 
