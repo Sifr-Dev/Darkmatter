@@ -177,4 +177,4 @@ tests/                     CPU contract tests and CUDA parity tests
 
 ## Licence
 
-MIT. Copyright (c) 2026 Mohamed Salahy.
+MIT. Copyright (c) 2026 Mohamed Salahi.
