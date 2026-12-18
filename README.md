@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.svg" alt="Darkmatter" width="72" height="72"></p>
+
 # Darkmatter
 
 **English** | [العربية](README.ar.md)
